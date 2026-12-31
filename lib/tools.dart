@@ -250,18 +250,20 @@ class Cards extends StatelessWidget {
           if (q == null || !c.mounted) return;
           final a = await ask(c, 'Réponse');
           if (a != null) {
-            db.save({
-              'cards': [
-                ...db.list('cards'),
-                [deck, q, a],
-              ],
-            });
+            db.addCard(deck, q, a);
           }
         },
         child: const Text('Ajouter une fiche'),
       ),
+      if (db.list('cards').isEmpty) ...[
+        gap(22),
+        const Text(
+          'Ajoutez une question ou transformez un passage surligné en fiche depuis votre carnet.',
+        ),
+      ],
       for (final deck in db.list('cards').map((e) => e[0]).toSet()) ...[
         section(deck),
+        DeckSummary(deck),
         for (final (i, card) in db.list('cards').indexed)
           if (card[0] == deck)
             ExpansionTile(
@@ -278,6 +280,129 @@ class Cards extends StatelessWidget {
       ],
     ]),
   );
+}
+
+class DeckSummary extends StatelessWidget {
+  const DeckSummary(this.deck, {super.key});
+  final String deck;
+  @override
+  Widget build(BuildContext c) {
+    final ids = [
+      for (final (i, card) in db.list('cards').indexed)
+        if (card[0] == deck) i,
+    ];
+    final due = ids.where((i) => !db.has('learned', i)).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('${ids.length - due.length} / ${ids.length} acquises'),
+        gap(8),
+        meter(1 - due.length / ids.length),
+        gap(12),
+        Wrap(
+          spacing: 8,
+          children: [
+            FilledButton.tonal(
+              onPressed: () => go(c, Review(deck, ids)),
+              child: const Text('Tout réviser'),
+            ),
+            if (due.isNotEmpty && due.length != ids.length)
+              TextButton(
+                onPressed: () => go(c, Review(deck, due)),
+                child: Text('À revoir (${due.length})'),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class Review extends StatefulWidget {
+  const Review(this.deck, this.ids, {super.key});
+  final String deck;
+  final List<int> ids;
+  @override
+  State<Review> createState() => _Review();
+}
+
+class _Review extends State<Review> {
+  late List<int> queue = [...widget.ids]..shuffle();
+  int pos = 0;
+  bool shown = false;
+  final missed = <int>[];
+  void grade(bool known) {
+    final id = queue[pos];
+    if (db.has('learned', id) != known) db.toggle('learned', id);
+    setState(() {
+      if (!known) missed.add(id);
+      shown = false;
+      pos++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    if (pos == queue.length) {
+      return page(widget.deck, [
+        const Icon(Icons.task_alt, size: 60),
+        gap(20),
+        heading('Tour terminé'),
+        gap(12),
+        Text(
+          '${queue.length - missed.length} bonne(s) réponse(s) sur ${queue.length}',
+        ),
+        gap(20),
+        if (missed.isNotEmpty)
+          FilledButton(
+            onPressed: () => setState(() {
+              queue = [...missed]..shuffle();
+              missed.clear();
+              pos = 0;
+            }),
+            child: const Text('Reprendre les erreurs'),
+          ),
+        TextButton(
+          onPressed: () => Navigator.pop(c),
+          child: const Text('Retour aux fiches'),
+        ),
+      ]);
+    }
+    final card = db.list('cards')[queue[pos]];
+    return page(widget.deck, [
+      Text('Fiche ${pos + 1} sur ${queue.length}'),
+      gap(10),
+      meter(pos / queue.length),
+      gap(28),
+      heading(card[1], 26),
+      gap(24),
+      if (!shown)
+        FilledButton(
+          onPressed: () => setState(() => shown = true),
+          child: const Text('Voir la réponse'),
+        )
+      else ...[
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text(
+              card[2],
+              style: const TextStyle(fontSize: 18, height: 1.55),
+            ),
+          ),
+        ),
+        gap(16),
+        FilledButton(
+          onPressed: () => grade(true),
+          child: const Text('Je savais'),
+        ),
+        TextButton(
+          onPressed: () => grade(false),
+          child: const Text('À retravailler'),
+        ),
+      ],
+    ]);
+  }
 }
 
 class Exam extends StatefulWidget {

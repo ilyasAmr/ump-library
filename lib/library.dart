@@ -487,8 +487,14 @@ class _Shelf extends State<Shelf> {
       tile(
         Icons.edit_note,
         'Carnet personnel',
-        'Notes de lecture et idées',
+        'Notes et passages surlignés',
         () => go(c, const Notes()),
+      ),
+      tile(
+        Icons.style_outlined,
+        'Fiches mémoire',
+        'Réviser hors connexion',
+        () => go(c, const Cards()),
       ),
       if (ids.isEmpty) ...[
         gap(22),

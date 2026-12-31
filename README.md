@@ -14,6 +14,12 @@ Une étudiante peut commencer un cours sans réseau, noter une question puis par
 
 Captures du rendu Flutter de cette application en test de widgets (390 × 844 points, profil de démonstration). Les polices et la barre système peuvent varier sur un téléphone.
 
+## Réviser sans connexion
+
+1. Dans le lecteur, appuyer longuement sur le texte, ajuster la sélection puis choisir **Surligner**. Les passages qui se chevauchent fusionnent.
+2. Dans **Ma bibliothèque → Carnet personnel**, relire le chapitre ou choisir **Créer une fiche**. Saisir la question. Le passage devient la réponse et le titre du livre donne son nom au paquet.
+3. Ouvrir **Fiches mémoire**, choisir **Tout réviser**, puis révéler chaque réponse et s’autoévaluer. **Reprendre les erreurs** redonne seulement les questions manquées. La progression reste sur l’appareil après fermeture.
+
 ## Parcours
 
 - **Accueil** — reprendre une lecture, suivre les objectifs de la journée, démarrer un minuteur ou déballer un livre mystère.

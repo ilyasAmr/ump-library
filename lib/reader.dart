@@ -178,8 +178,42 @@ class _Reader extends State<Reader> {
                             gap(12),
                             heading(b.chapters[n].first, 30),
                             gap(24),
-                            SelectableText(
-                              b.chapters[n].last,
+                            SelectableText.rich(
+                              markedText(b, n),
+                              key: ValueKey(n),
+                              contextMenuBuilder: (context, editor) {
+                                final selection =
+                                    editor.textEditingValue.selection;
+                                return AdaptiveTextSelectionToolbar.buttonItems(
+                                  anchors: editor.contextMenuAnchors,
+                                  buttonItems: [
+                                    if (selection.isValid &&
+                                        !selection.isCollapsed)
+                                      ContextMenuButtonItem(
+                                        label: 'Surligner',
+                                        onPressed: () {
+                                          editor.hideToolbar();
+                                          editor.userUpdateTextEditingValue(
+                                            editor.textEditingValue.copyWith(
+                                              selection:
+                                                  TextSelection.collapsed(
+                                                    offset: selection.end,
+                                                  ),
+                                            ),
+                                            SelectionChangedCause.toolbar,
+                                          );
+                                          db.highlight(
+                                            b,
+                                            n,
+                                            selection.start,
+                                            selection.end,
+                                          );
+                                        },
+                                      ),
+                                    ...editor.contextMenuButtonItems,
+                                  ],
+                                );
+                              },
                               style: TextStyle(
                                 fontFamily: 'serif',
                                 height: 1.74,
@@ -188,6 +222,14 @@ class _Reader extends State<Reader> {
                               ),
                             ),
                             gap(22),
+                            Text(
+                              'Sélectionnez un passage puis choisissez « Surligner » pour le retrouver dans votre carnet.',
+                              style: TextStyle(
+                                color: fg.withValues(alpha: .74),
+                                fontSize: 13,
+                              ),
+                            ),
+                            gap(12),
                             if (db.p[note] != null) Text('✎  ${db.p[note]}'),
                             if (full)
                               TextButton(
@@ -236,9 +278,119 @@ class _Reader extends State<Reader> {
   );
 }
 
+TextSpan markedText(Book b, int chapter) {
+  final text = b.chapters[chapter].last;
+  final marks =
+      db.highlights
+          .where((h) => h['book'] == b.id && h['chapter'] == chapter)
+          .toList()
+        ..sort((a, b) => (a['start'] as int).compareTo(b['start']));
+  int offset = 0;
+  final spans = <TextSpan>[];
+  for (final h in marks) {
+    final int start = h['start'], end = h['end'];
+    if (start < offset ||
+        end > text.length ||
+        text.substring(start, end) != h['text']) {
+      continue;
+    }
+    spans.add(TextSpan(text: text.substring(offset, start)));
+    spans.add(
+      TextSpan(
+        text: h['text'],
+        style: const TextStyle(backgroundColor: gold, color: ink),
+      ),
+    );
+    offset = end;
+  }
+  spans.add(TextSpan(text: text.substring(offset)));
+  return TextSpan(children: spans);
+}
+
 Future<void> editNote(BuildContext c, String k) async {
   final text = await ask(c, 'Note personnelle', db.p[k] ?? '');
   if (text != null) db.save({k: text});
+}
+
+class Passage extends StatelessWidget {
+  const Passage(this.mark, {super.key});
+  final Data mark;
+  @override
+  Widget build(BuildContext c) {
+    final b = db.books[mark['book']];
+    final int chapter = mark['chapter'];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${b.title} · Chapitre ${chapter + 1}',
+              style: TextStyle(color: accent(c)),
+            ),
+            gap(8),
+            Text(
+              mark['text'],
+              style: const TextStyle(
+                fontFamily: 'serif',
+                fontSize: 17,
+                height: 1.5,
+              ),
+            ),
+            Wrap(
+              children: [
+                TextButton(
+                  onPressed: () => go(c, Reader(b, start: chapter)),
+                  child: const Text('Relire'),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.style_outlined),
+                  label: const Text('Créer une fiche'),
+                  onPressed: () async {
+                    final question = await ask(c, 'Question sur ce passage');
+                    if (question == null || !c.mounted) return;
+                    db.addCard(b.title, question, mark['text']);
+                    notice(c, 'Fiche ajoutée au paquet « ${b.title} »');
+                  },
+                ),
+                IconButton(
+                  tooltip: 'Retirer le surlignage',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () {
+                    final owner = db.user;
+                    db.save({
+                      'highlights': db.highlights
+                          .where((h) => h != mark)
+                          .toList(),
+                    });
+                    ScaffoldMessenger.of(c).showSnackBar(
+                      SnackBar(
+                        content: const Text('Surlignage retiré'),
+                        action: SnackBarAction(
+                          label: 'Annuler',
+                          onPressed: () {
+                            if (owner != null && db.user == owner) {
+                              db.highlight(
+                                b,
+                                chapter,
+                                mark['start'],
+                                mark['end'],
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class Notes extends StatelessWidget {
@@ -258,6 +410,11 @@ class Notes extends StatelessWidget {
           label: const Text('Nouvelle note'),
         ),
         gap(20),
+        if (db.highlights.isNotEmpty) ...[
+          section('Passages surlignés'),
+          for (final mark in db.highlights) Passage(mark),
+          section('Mes notes'),
+        ],
         if (keys.isEmpty) const Text('Vos notes de lecture apparaîtront ici.'),
         for (final k in keys)
           Card(
@@ -272,6 +429,7 @@ class Notes extends StatelessWidget {
               trailing: IconButton(
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () {
+                  final owner = db.user;
                   final old = db.p[k];
                   db.save({k: null});
                   ScaffoldMessenger.of(c).showSnackBar(
@@ -279,7 +437,13 @@ class Notes extends StatelessWidget {
                       content: const Text('Note supprimée'),
                       action: SnackBarAction(
                         label: 'Annuler',
-                        onPressed: () => db.save({k: old}),
+                        onPressed: () {
+                          if (owner != null &&
+                              db.user == owner &&
+                              db.p[k] == null) {
+                            db.save({k: old});
+                          }
+                        },
                       ),
                     ),
                   );

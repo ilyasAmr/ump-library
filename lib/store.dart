@@ -127,6 +127,50 @@ class Library extends ChangeNotifier {
     save({key: a});
   }
 
+  List<Data> get highlights => list('highlights').cast<Data>();
+  void highlight(Book book, int chapter, int start, int end) {
+    final text = book.chapters[chapter].last;
+    if (start < 0 ||
+        end > text.length ||
+        start >= end ||
+        text.substring(start, end).trim().isEmpty) {
+      return;
+    }
+    final others = <Data>[];
+    for (final h in highlights) {
+      if (h['book'] == book.id &&
+          h['chapter'] == chapter &&
+          h['start'] < end &&
+          h['end'] > start) {
+        start = min(start, h['start'] as int);
+        end = max(end, h['end'] as int);
+      } else {
+        others.add(h);
+      }
+    }
+    save({
+      'highlights': [
+        {
+          'book': book.id,
+          'chapter': chapter,
+          'start': start,
+          'end': end,
+          'text': text.substring(start, end),
+        },
+        ...others,
+      ],
+    });
+  }
+
+  void addCard(String deck, String question, String answer) {
+    save({
+      'cards': [
+        ...list('cards'),
+        [deck, question, answer],
+      ],
+    });
+  }
+
   int chapter(Book b) => p['ch${b.id}'] ?? 0;
   double progress(Book b) => has('done', b.id)
       ? 1
