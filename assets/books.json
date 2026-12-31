@@ -524,5 +524,84 @@
         "Pendant trois jours note seulement si tu as commencé. Si le départ échoue, prépare le cahier la veille ou réduis l’action à recopier l’énoncé. Identifie ensuite l’obstacle le plus fréquent et change une seule variable."
       ]
     ]
+  },
+  {
+    "id": 23,
+    "title": "Le col des trois vents",
+    "genre": "Aventure",
+    "study": false,
+    "mood": "Partir à l’aventure",
+    "tags": [
+      "Famille choisie",
+      "Expédition"
+    ],
+    "summary": "Une équipe de cartographes doit choisir entre le sommet et une voix dans le brouillard.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le poids des choses",
+        "La veille de notre départ, Selim étala le contenu de mon sac sur le carrelage de la cuisine. Il pesa les chaussettes, la gourde, les trois carnets à spirale. Au moment de soulever la vieille cloche de cuivre, il me regarda avec la patience épuisée des gens qui ont déjà tout expliqué deux fois.\n\n« Pour les mulets ? »\n\nNous n’avions pas de mulets. J’avais hérité cette cloche de mon oncle, le dernier à avoir tenu le refuge du col. Il la faisait sonner dans les bancs de brume pour guider les retardataires. J’aimais la petite bosse sur son flanc, la façon dont le battant se coinçait parfois. Je remis la cloche dans mon sac et laissai deux carnets.\n\nNotre mission était simple sur le papier : retrouver la borne de pierre au sommet, mesurer la distance jusqu’au refuge et corriger le sentier sur la carte communale. Une journée de marche, peut-être deux. Pour moi, le vrai voyage commencerait au retour. Avec ma première carte publiée je pourrais enfin postuler à l’atelier de géographie."
+      ],
+      [
+        "Un son de trop",
+        "Le premier vent nous prit à la sortie des noyers. Le deuxième nous obligea à marcher de côté. Le troisième ne soufflait pas. Il avalait les sons, les déplaçait, les recrachait derrière nous.\n\nÀ dix minutes du sommet, Selim crut entendre un sifflet. J’étais certaine que c’était une marmotte. Puis le son se répéta, trois fois, suivi d’une longue pause. Au-dessous de nous, la brume avait rempli le vallon comme du lait dans un bol.\n\nNous avions assez de lumière pour une seule chose. Selim déplia la carte et posa l’index sur la borne. Le sifflet reprit.\n\nJe sortis la cloche. Le battant, bien sûr, resta coincé. Il fallut le déloger avec une sardine de tente. Je frappai deux coups. La réponse vint du nord, tout près, du côté où notre carte ne montrait qu’une falaise.\n\n« Tu connais un passage ? »\n\nSelim secoua la tête. Je dessinai une croix à l’endroit où nous étions, puis nous longeâmes le bord à bonne distance. Tous les vingt pas, je sonnais."
+      ],
+      [
+        "Les marches",
+        "Sous un genévrier tordu, nous trouvâmes une marche, puis une deuxième. Un escalier entier descendait dans la roche. En bas, une femme en manteau orange tenait contre elle un chien dont la patte était prise dans une boucle de fil de fer.\n\n« J’espérais que quelqu’un aurait une pince. »\n\nSelim, qui avait pesé mes chaussettes, portait une trousse à outils de deux kilos. Nous remontâmes à la nuit tombée, le chien dans mon sac, la cloche à la ceinture. La femme nous apprit que les marches menaient autrefois au moulin de sa grand-mère. Elle les entretenait chaque printemps.\n\nNous ne trouvâmes pas la borne ce jour-là. À l’atelier, on me demanda pourquoi j’avais laissé le haut de la feuille en blanc. Je racontai notre détour. La directrice prit un crayon rouge, entoura l’escalier et écrivit dans la marge : « À relever avec les habitants. Départ lundi. »\n\nCe fut mon premier contrat. La cloche est restée au refuge. À côté, sur un crochet, Selim a accroché une pince."
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "title": "La chaise du jeudi",
+    "genre": "Nouvelle",
+    "study": false,
+    "mood": "Trouver du réconfort",
+    "tags": [
+      "Voisinage"
+    ],
+    "summary": "Un siège vide traverse la ville tous les jeudis à midi.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le trajet",
+        "Chaque jeudi, Idriss montait dans le bus avec une chaise bleue. Pas un tabouret pliant. Une vraie chaise de cuisine, avec un dossier en paille et des pieds qui tintaient contre les marches. La conductrice finit par lui demander si elle devait lui vendre deux billets."
+      ],
+      [
+        "Le rendez-vous",
+        "Il lui montra une photo de la place du marché. Douze personnes, douze chaises différentes et, au milieu, une femme qui lisait à voix haute. « Ma sœur raconte des histoires aux gens qui attendent le bus. Elle ne peut plus rester debout. »"
+      ],
+      [
+        "La relève",
+        "Le jeudi suivant, Idriss trouva la chaise bleue déjà sur la place. La conductrice avait réparé celle qui dormait dans sa cave et repeint les pieds. Il posa la sienne à côté. Quand sa sœur arriva, les deux places étaient prises. Elle éclata de rire et s’assit sur les marches. C’est depuis ce jour qu’on apporte aussi des coussins."
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Le lièvre et la citerne",
+    "genre": "Classiques",
+    "study": false,
+    "mood": "Lire avant de dormir",
+    "tags": [
+      "Fable originale"
+    ],
+    "summary": "Une fable originale dans la tradition des récits animaliers.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "La promesse",
+        "Un lièvre hérita d’une citerne percée. Il promit au village de la remplir avant le coucher du soleil. Il courait si vite entre la source et la place que les enfants s’amusaient à compter ses passages. Une tortue arriva avec un pot d’argile. « Avec un si petit seau, tu ne m’aideras guère ! » lui cria-t-il."
+      ],
+      [
+        "Le dernier voyage",
+        "Au soir, le lièvre versa sa dernière charge. L’eau monta jusqu’au bord. Il se retourna pour saluer les enfants. Tous étaient penchés sur la tortue qui lissait l’argile au fond de la citerne."
+      ],
+      [
+        "La leçon",
+        "Le lendemain le lièvre ouvrit une école de course. La première leçon se donnait assis. Elle s’appelait : Où va l’eau ?"
+      ]
+    ]
   }
 ]

@@ -493,10 +493,16 @@ class _Board extends State<Board> {
   int color = 0;
   double width = 4;
   bool line = false;
+  int? pointer;
   final points = <double>[];
   Room get r => widget.room;
   void add(Offset o, double side) {
     if (line && points.length >= 4) points.removeRange(2, points.length);
+    if (points.length == 600) {
+      final last = points.sublist(598);
+      end();
+      points.addAll(last);
+    }
     if (points.length < 600) {
       setState(
         () => points.addAll([
@@ -523,17 +529,40 @@ class _Board extends State<Board> {
     AspectRatio(
       aspectRatio: 1,
       child: LayoutBuilder(
-        builder: (c, box) => GestureDetector(
-          onTapUp: (d) {
-            add(d.localPosition, box.maxWidth);
-            end();
+        builder: (c, box) => RawGestureDetector(
+          gestures: {
+            EagerGestureRecognizer:
+                GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                  () => EagerGestureRecognizer(),
+                  (_) {},
+                ),
           },
-          onPanStart: (d) => add(d.localPosition, box.maxWidth),
-          onPanUpdate: (d) => add(d.localPosition, box.maxWidth),
-          onPanCancel: () => setState(points.clear),
-          onPanEnd: (_) => end(),
-          child: ClipRect(
-            child: CustomPaint(painter: Sketch([...r.strokes, current])),
+          child: Listener(
+            behavior: HitTestBehavior.opaque,
+            onPointerDown: (d) {
+              if (pointer == null) {
+                pointer = d.pointer;
+                add(d.localPosition, box.maxWidth);
+              }
+            },
+            onPointerMove: (d) {
+              if (d.pointer == pointer) add(d.localPosition, box.maxWidth);
+            },
+            onPointerCancel: (d) {
+              if (d.pointer == pointer) {
+                pointer = null;
+                setState(points.clear);
+              }
+            },
+            onPointerUp: (d) {
+              if (d.pointer == pointer) {
+                pointer = null;
+                end();
+              }
+            },
+            child: ClipRect(
+              child: CustomPaint(painter: Sketch([...r.strokes, current])),
+            ),
           ),
         ),
       ),

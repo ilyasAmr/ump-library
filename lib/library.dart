@@ -88,6 +88,100 @@ class Home extends StatelessWidget {
   }
 }
 
+class FinderPage extends StatefulWidget {
+  const FinderPage({super.key});
+  @override
+  State<FinderPage> createState() => _FinderPage();
+}
+
+class _FinderPage extends State<FinderPage> {
+  String goal = 'Les deux', level = 'Tous';
+  final wants = <String>[];
+  double minutes = 5;
+  bool results = false;
+  @override
+  Widget build(BuildContext c) {
+    final pool = db.books.where(
+      (b) => goal == 'Les deux' || b.study == (goal == 'Étudier'),
+    );
+    final matches = db
+        .ranked(wants)
+        .where(
+          (b) =>
+              pool.contains(b) &&
+              b.minutes <= minutes &&
+              (level == 'Tous' || level == b.level),
+        );
+    return page(
+      'Trouver ma lecture',
+      results
+          ? [
+              OutlinedButton(
+                onPressed: () => setState(() => results = false),
+                child: const Text('Ajuster mes réponses'),
+              ),
+              section('Votre sélection'),
+              if (matches.isEmpty)
+                const Text('Essayez un autre niveau ou une durée plus longue.'),
+              for (final b in matches.take(6))
+                rowBook(
+                  c,
+                  b,
+                  sub: [
+                    ...db.reasons(b, wants),
+                    b.level,
+                    '${b.minutes} min',
+                  ].join(' · '),
+                ),
+            ]
+          : [
+              heading('Quelle envie aujourd’hui ?'),
+              choices(
+                ['Étudier', 'Se divertir', 'Les deux'],
+                [goal],
+                (s) => setState(() {
+                  goal = s;
+                  wants.clear();
+                }),
+              ),
+              section('Temps disponible · ${minutes.round()} min'),
+              Slider(
+                value: minutes,
+                min: 1,
+                max: 5,
+                divisions: 4,
+                onChanged: (v) => setState(() => minutes = v),
+              ),
+              section('Quel niveau ?'),
+              choices(
+                ['Tous', 'Accessible', 'Intermédiaire'],
+                [level],
+                (s) => setState(() => level = s),
+              ),
+              for (final group in [
+                ('Ambiance', pool.map((b) => b.mood)),
+                ('Matières et genres', pool.map((b) => b.genre)),
+                ('Thèmes', pool.expand((b) => b.tags)),
+              ])
+                if (group.$2.isNotEmpty) ...[
+                  section(group.$1),
+                  choices(
+                    group.$2,
+                    wants,
+                    (s) => setState(() {
+                      if (!wants.remove(s)) wants.add(s);
+                    }),
+                  ),
+                ],
+              FilledButton(
+                onPressed: () => setState(() => results = true),
+                child: const Text('Voir mes recommandations'),
+              ),
+            ],
+    );
+  }
+}
+
 class Explorer extends StatefulWidget {
   const Explorer({super.key});
   @override
@@ -124,7 +218,16 @@ class _Explorer extends State<Explorer> {
       results.sort((a, b) => a.minutes.compareTo(b.minutes));
     }
     return flow([
-      heading('Explorer', 30),
+      Row(
+        children: [
+          Expanded(child: heading('Explorer', 30)),
+          IconButton.filledTonal(
+            tooltip: 'Trouver ma lecture',
+            onPressed: () => go(c, const FinderPage()),
+            icon: const Icon(Icons.auto_awesome),
+          ),
+        ],
+      ),
       gap(14),
       TextField(
         decoration: field('Titre, auteur, sujet…')
@@ -248,6 +351,30 @@ class Detail extends StatelessWidget {
               });
               if (!db.has('folder:$k', b.id)) db.toggle('folder:$k', b.id);
             }
+          },
+        ),
+        section('Mon avis privé'),
+        Wrap(
+          children: [
+            for (int star = 1; star <= 5; star++)
+              IconButton(
+                onPressed: () => db.save({'stars${b.id}': star}),
+                icon: Icon(
+                  (db.p['stars${b.id}'] ?? 0) >= star
+                      ? Icons.star
+                      : Icons.star_border,
+                  color: accent(c),
+                ),
+              ),
+          ],
+        ),
+        tile(
+          Icons.rate_review_outlined,
+          'Impressions',
+          db.p['review${b.id}'] ?? 'Écrire sur cet appareil',
+          () async {
+            final value = await ask(c, 'Mon avis', db.p['review${b.id}'] ?? '');
+            if (value != null) db.save({'review${b.id}': value});
           },
         ),
         section('Sommaire'),

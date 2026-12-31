@@ -389,7 +389,11 @@ class Room extends ChangeNotifier {
         'color': e['color'],
         'width': e['width'],
       });
-    } else if (kind == 'undo' || kind == 'redo') {
+    } else if (kind == 'redo') {
+      // Late arrivals never saw the undone stroke, so include its geometry.
+      final i = redo.lastIndexWhere((x) => x['uid'] == uid);
+      if (i >= 0) publish({'kind': 'redo', 'uid': uid, 'stroke': redo[i]});
+    } else if (kind == 'undo') {
       publish({'kind': kind, 'uid': uid});
     } else if (uid == 'host' && (kind == 'clear' || kind == 'timer')) {
       publish(e);
@@ -419,10 +423,15 @@ class Room extends ChangeNotifier {
         if (strokes.length > 180) strokes.removeAt(0);
       case 'undo':
         final i = strokes.lastIndexWhere((x) => x['uid'] == uid);
-        if (i >= 0) redo.add(strokes.removeAt(i));
+        if (i >= 0) {
+          redo.add(strokes.removeAt(i));
+          if (redo.length > 180) redo.removeAt(0);
+        }
       case 'redo':
         final i = redo.lastIndexWhere((x) => x['uid'] == uid);
-        if (i >= 0) strokes.add(redo.removeAt(i));
+        if (i >= 0) redo.removeAt(i);
+        strokes.add(e['stroke']);
+        if (strokes.length > 180) strokes.removeAt(0);
       case 'clear':
         strokes.clear();
         redo.clear();
@@ -439,10 +448,11 @@ class Room extends ChangeNotifier {
     broadcast?.close();
     server?.close();
     uplink?.socket.destroy();
-    for (final p in peers.values) {
+    // Closing a socket can synchronously remove it from its collection.
+    for (final p in peers.values.toList()) {
       p.socket.destroy();
     }
-    for (final s in pending) {
+    for (final s in pending.toList()) {
       s.destroy();
     }
     notifyListeners();

@@ -177,7 +177,12 @@ class Library extends ChangeNotifier {
         if (p['break'] != true)
           'sessions': [
             ...list('sessions'),
-            [today(), p['duration'] ?? 1500],
+            [
+              DateTime.fromMillisecondsSinceEpoch(p['end'])
+                  .toIso8601String()
+                  .substring(0, 10),
+              p['duration'] ?? 1500,
+            ],
           ],
       });
     }
