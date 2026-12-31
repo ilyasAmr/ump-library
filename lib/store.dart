@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import 'cloud.dart';
+
 import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
@@ -61,6 +64,11 @@ class Library extends ChangeNotifier {
     ];
     disk = await SharedPreferences.getInstance();
     user = disk.getString('session');
+    if (user?.startsWith('firebase:') == true &&
+        user != 'firebase:${LibraryCloud.uid}') {
+      user = null;
+      await disk.remove('session');
+    }
     p = jsonDecode(disk.getString('data:$user') ?? '{}');
   }
 
@@ -102,7 +110,69 @@ class Library extends ChangeNotifier {
     return null;
   }
 
+  bool get onlineAccount =>
+      LibraryCloud.uid != null && user == 'firebase:${LibraryCloud.uid}';
+  Future<String?> loginCloud(
+    String email,
+    String password,
+    String? name,
+  ) async {
+    if (name?.trim() == '' || password.length < 8 || email.trim().isEmpty) {
+      return 'Indiquez une adresse valide et un mot de passe de 8 caractères minimum. Le nom est requis à l’inscription.';
+    }
+    try {
+      final uid = await LibraryCloud.authenticate(
+        email.trim(),
+        password,
+        name != null,
+      );
+      final key = 'firebase:$uid';
+      final cached = disk.getString('data:$key');
+      final initial = <String, dynamic>{
+        'name': name?.trim() ?? email.trim().split('@').first,
+        'handle': email.trim().split('@').first,
+        'new': true,
+      };
+      final data = cached != null
+          ? jsonDecode(cached) as Data
+          : name != null
+          ? initial
+          : await LibraryCloud.load(uid) ?? initial;
+      if (name != null) {
+        await LibraryCloud.upload(
+          uid,
+          data,
+        ).timeout(const Duration(seconds: 12));
+      }
+      await disk.setString('data:$key', jsonEncode(data));
+      await disk.setString('session', key);
+      user = key;
+      p = data;
+      notifyListeners();
+      return null;
+    } catch (e) {
+      await LibraryCloud.signOut();
+      return LibraryCloud.message(e);
+    }
+  }
+
+  Future<void> syncProfile({required bool download}) async {
+    if (!onlineAccount) throw StateError('Session changed');
+    final uid = LibraryCloud.uid!;
+    if (download) {
+      final state = await LibraryCloud.load(uid);
+      if (state == null || !onlineAccount || LibraryCloud.uid != uid) {
+        throw StateError('No backup');
+      }
+      p = state;
+      save();
+    } else {
+      await LibraryCloud.upload(uid, p).timeout(const Duration(seconds: 15));
+    }
+  }
+
   Future<void> logout() async {
+    if (onlineAccount) await LibraryCloud.signOut();
     await disk.remove('session');
     user = null;
     p = {};

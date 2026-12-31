@@ -24,7 +24,16 @@ class _Rooms extends State<Rooms> {
   Future<void> enter(String code) async {
     if (busy) return;
     setState(() => busy = true);
-    final room = Room(db.p['name']);
+    final online = code.trim().startsWith('UMP-');
+    if (online && !db.onlineAccount) {
+      setState(() => busy = false);
+      notice(
+        context,
+        'Connectez-vous avec un compte en ligne pour cette invitation.',
+      );
+      return;
+    }
+    final room = online ? CloudRoom(db.p['name']) : Room(db.p['name']);
     try {
       await room.join(code);
       if (mounted) {
@@ -32,10 +41,7 @@ class _Rooms extends State<Rooms> {
       }
     } catch (_) {
       if (mounted) {
-        notice(
-          context,
-          'Code invalide, salon complet ou hôte inaccessible sur ce réseau.',
-        );
+        notice(context, 'Code invalide, salon complet ou hôte inaccessible.');
       }
     } finally {
       room.close();
@@ -57,9 +63,11 @@ class _Rooms extends State<Rooms> {
       return flow([
         heading('Salons', 30),
         gap(16),
-        const Night(
+        Night(
           title: 'Lire ensemble',
-          subtitle: 'Échangez en direct sur le même Wi-Fi. Gardez le salon ouvert sur l’appareil hôte.',
+          subtitle: db.onlineAccount
+              ? 'Invitez vos amis par Internet ou retrouvez les salons publics du Wi-Fi.'
+              : 'Échangez en direct sur le même Wi-Fi. Gardez le salon ouvert sur l’appareil hôte.',
         ),
         gap(16),
         FilledButton.icon(
@@ -117,7 +125,7 @@ class NewRoom extends StatefulWidget {
 
 class _NewRoom extends State<NewRoom> {
   String name = '', type = types.first, topic = '', desc = '';
-  bool visible = false, busy = false;
+  bool visible = false, busy = false, online = db.onlineAccount;
   double cap = 6;
   Future<void> create() async {
     if (name.trim().isEmpty) {
@@ -125,7 +133,7 @@ class _NewRoom extends State<NewRoom> {
       return;
     }
     setState(() => busy = true);
-    final room = Room(db.p['name']);
+    final room = online ? CloudRoom(db.p['name']) : Room(db.p['name']);
     try {
       await room.create({
         'name': name,
@@ -150,7 +158,7 @@ class _NewRoom extends State<NewRoom> {
         setState(() => busy = false);
         notice(
           context,
-          'Impossible de démarrer le salon. Vérifiez le réseau local.',
+          'Impossible de démarrer le salon. Vérifiez la connexion.',
         );
       }
     }
@@ -158,6 +166,22 @@ class _NewRoom extends State<NewRoom> {
 
   @override
   Widget build(BuildContext c) => page('Créer un salon', [
+    if (db.onlineAccount) ...[
+      SegmentedButton<bool>(
+        segments: const [
+          ButtonSegment(value: true, label: Text('Internet')),
+          ButtonSegment(value: false, label: Text('Wi-Fi local')),
+        ],
+        selected: {online},
+        onSelectionChanged: busy
+            ? null
+            : (v) => setState(() {
+                online = v.first;
+                visible = false;
+              }),
+      ),
+      gap(16),
+    ],
     TextField(
       maxLength: 42,
       decoration: field('Nom du salon'),
@@ -181,17 +205,22 @@ class _NewRoom extends State<NewRoom> {
         if (s == 'Privé') visible = false;
       }),
     ),
-    SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      title: const Text('Public sur ce réseau'),
-      subtitle: Text(
-        visible
-            ? 'Accessible à tous sur le réseau local'
-            : 'Accès avec le code uniquement',
+    if (online)
+      const Text(
+        'Salon privé sur invitation. Partagez le code depuis Groupe et gardez votre salon ouvert.',
+      )
+    else
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Public sur ce réseau'),
+        subtitle: Text(
+          visible
+              ? 'Accessible à tous sur le réseau local'
+              : 'Accès avec le code uniquement',
+        ),
+        value: visible,
+        onChanged: type == 'Privé' ? null : (v) => setState(() => visible = v),
       ),
-      value: visible,
-      onChanged: type == 'Privé' ? null : (v) => setState(() => visible = v),
-    ),
     Text('${cap.round()} participants maximum'),
     Slider(
       value: cap,
@@ -200,8 +229,10 @@ class _NewRoom extends State<NewRoom> {
       divisions: 10,
       onChanged: (v) => setState(() => cap = v),
     ),
-    const Text(
-      'Salon temporaire : discussions et tableau disparaissent à la fermeture. Utilisez un réseau de confiance.',
+    Text(
+      online
+          ? 'Salon temporaire hébergé sur Firebase. Le code donne accès au salon.'
+          : 'Salon temporaire : discussions et tableau disparaissent à la fermeture. Utilisez un réseau de confiance.',
     ),
     gap(16),
     FilledButton(
@@ -234,7 +265,7 @@ class _Session extends State<Session> {
       builder: (c) => AlertDialog(
         title: const Text('Ouvrir Jitsi Meet ?'),
         content: const Text(
-          'Appel externe par Internet, hors du salon local. L’hôte peut devoir se connecter. Le navigateur ou Jitsi gère caméra et micro. Le lien reste accessible à ceux qui le connaissent.',
+          'Appel externe par Internet, hors du salon. L’hôte peut devoir se connecter. Le navigateur ou Jitsi gère caméra et micro. Le lien reste accessible à ceux qui le connaissent.',
         ),
         actions: [
           TextButton(

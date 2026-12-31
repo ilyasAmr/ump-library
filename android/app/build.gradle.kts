@@ -4,6 +4,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val firebaseConfig = file("google-services.json")
+if (firebaseConfig.exists()) {
+    val config = groovy.json.JsonSlurper().parse(firebaseConfig) as Map<*, *>
+    val project = config["project_info"] as Map<*, *>
+    require(project["project_id"] == "ump-library-1a356" &&
+        project["project_number"] == "340777640835" &&
+        project["firebase_url"] == "https://ump-library-1a356-default-rtdb.europe-west1.firebasedatabase.app") {
+        "Expected the dedicated UMP Library Firebase configuration."
+    }
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.example.ump_library"
     compileSdk = flutter.compileSdkVersion

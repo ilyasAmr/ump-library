@@ -8,6 +8,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'store.dart';
+import 'cloud.dart';
+import 'cloud_room.dart';
 import 'network.dart';
 part 'design.dart';
 part 'library.dart';
@@ -15,8 +17,9 @@ part 'reader.dart';
 part 'rooms.dart';
 part 'tools.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await LibraryCloud.initialize();
   runApp(const LibraryApp());
 }
 
@@ -85,12 +88,18 @@ class Login extends StatefulWidget {
 }
 
 class _Login extends State<Login> {
-  bool register = true, busy = false, hidden = true;
+  bool register = true, busy = false, hidden = true, cloud = LibraryCloud.ready;
   String name = '', email = '', password = '', error = '';
   Future<void> submit() async {
     setState(() => busy = true);
     try {
-      error = await db.login(email, password, register ? name : null) ?? '';
+      error =
+          await (cloud ? db.loginCloud : db.login)(
+            email,
+            password,
+            register ? name : null,
+          ) ??
+          '';
     } catch (_) {
       error = 'Enregistrement impossible. Vérifiez le stockage.';
     }
@@ -116,8 +125,24 @@ class _Login extends State<Login> {
                 gap(24),
                 heading(register ? 'Bienvenue' : 'Bon retour'),
                 gap(6),
-                const Text(
-                  'Compte local sur cet appareil • Sans récupération par e-mail',
+                if (LibraryCloud.ready)
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: true, label: Text('En ligne')),
+                      ButtonSegment(value: false, label: Text('Local')),
+                    ],
+                    selected: {cloud},
+                    onSelectionChanged: busy
+                        ? null
+                        : (v) => setState(() {
+                            cloud = v.first;
+                            error = '';
+                            password = '';
+                          }),
+                  ),
+                gap(8),
+                Text(
+                  cloud ? 'Compte UMP Library • Sauvegarde depuis le profil' : 'Compte local sur cet appareil • Sans récupération par e-mail',
                 ),
                 gap(18),
                 if (register) ...[
@@ -136,7 +161,7 @@ class _Login extends State<Login> {
                 ),
                 gap(12),
                 TextField(
-                  key: const ValueKey('pass'),
+                  key: ValueKey('pass:$cloud'),
                   obscureText: hidden,
                   decoration: field('Mot de passe · 8 caractères').copyWith(
                     suffixIcon: IconButton(
@@ -150,6 +175,34 @@ class _Login extends State<Login> {
                   ),
                   onChanged: (v) => password = v,
                 ),
+                if (cloud && !register)
+                  TextButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            if (!email.contains('@')) {
+                              notice(
+                                context,
+                                'Saisissez votre adresse e-mail.',
+                              );
+                              return;
+                            }
+                            setState(() => busy = true);
+                            try {
+                              await LibraryCloud.reset(email);
+                              if (context.mounted) {
+                                notice(
+                                  context,
+                                  'Si un compte existe, vérifiez votre boîte de réception.',
+                                );
+                              }
+                            } catch (e) {
+                              error = LibraryCloud.message(e);
+                            }
+                            if (mounted) setState(() => busy = false);
+                          },
+                    child: const Text('Mot de passe oublié ?'),
+                  ),
                 if (error.isNotEmpty)
                   Text(
                     error,
@@ -178,6 +231,8 @@ class _Login extends State<Login> {
                   child: Text(
                     register
                         ? 'Déjà inscrit ? Se connecter'
+                        : cloud
+                        ? 'Créer un compte en ligne'
                         : 'Créer un compte local',
                   ),
                 ),
@@ -281,6 +336,20 @@ class _Preferences extends State<Preferences> {
           'avatar': avatar,
           'goal': goal,
         });
+        if (first && db.onlineAccount) {
+          final messenger = ScaffoldMessenger.of(context);
+          db.syncProfile(download: false).catchError((Object error) {
+            if (messenger.mounted) {
+              messenger.showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Profil enregistré localement. Réessayez la sauvegarde depuis Profil.',
+                  ),
+                ),
+              );
+            }
+          });
+        }
         if (!first) Navigator.pop(context);
       },
       child: Text(

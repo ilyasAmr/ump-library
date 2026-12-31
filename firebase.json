@@ -1,0 +1,29 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "rules": "firestore.rules"
+  },
+  "database": {
+    "instance": "ump-library-1a356-default-rtdb",
+    "rules": "database.rules.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9198
+    },
+    "firestore": {
+      "port": 8188
+    },
+    "database": {
+      "port": 9108
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

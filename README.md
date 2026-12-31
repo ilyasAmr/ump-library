@@ -2,7 +2,7 @@
 
 **Une bibliothèque sans murs.** Application Android en français pour lire, réviser et travailler en petit groupe. *A place to learn, a world to escape, a space to belong.*
 
-Une étudiante peut commencer un cours sans réseau, noter une question puis partager le même texte avec son groupe sur le Wi-Fi de la faculté. Les comptes et les lectures restent sur le téléphone. Pour collaborer, un téléphone héberge un salon temporaire. Aucun abonnement, serveur payant ou compte cloud n’est nécessaire.
+Lire hors connexion, préparer un examen et partager un tableau en direct dans la même application. Le mode local reste autonome. Le mode en ligne utilise exclusivement le projet Firebase **ump-library-1a356** sur Spark, sans compte de facturation.
 
 ## Aperçu
 
@@ -51,19 +51,19 @@ Android 7.0 (API 24) minimum. Les architectures ARM 32 bits, ARM 64 bits et x86_
 
 Sortie **build/app/outputs/flutter-apk/app-release.apk**. Installer le fichier sur un téléphone compatible ou utiliser `adb install -r build/app/outputs/flutter-apk/app-release.apk` avec un appareil de test autorisé. La signature de démonstration utilise la clé de débogage locale. Avant une publication en boutique, choisir un identifiant définitif et une clé de distribution privée. Aucun binaire ni secret de signature dans Git.
 
-À la première ouverture, créer un compte sur cet appareil avec un pseudonyme, une adresse et un mot de passe distinct de ceux des services universitaires. Aucune vérification par courriel. Attendre la fin du calcul du vérificateur puis choisir ses préférences. Réutiliser le même téléphone pour retrouver ses lectures.
+À l’ouverture, choisir **En ligne** pour Firebase ou **Local** pour un compte sur ce téléphone. Si une ancienne session locale est ouverte, passer par **Profil → Se déconnecter**. Créer le compte en ligne séparément. Réutiliser la même adresse ne transfère ni le mot de passe ni les notes locales.
 
 ## Démonstration en cinq minutes
 
 1. **0:00–0:45** — ouvrir le profil préparé, présenter les intérêts et passer du thème nuit au thème clair.
 2. **0:45–1:45** — chercher « royaume », ajouter aux favoris, ouvrir le deuxième chapitre, poser un signet et retrouver la progression dans la bibliothèque.
 3. **1:45–2:20** — montrer l’assistant de découverte, puis révéler un livre mystère.
-4. **2:20–4:20** — sur deux téléphones du même Wi-Fi, créer un salon privé. Sur le premier, ouvrir **Groupe → Copier le code**, transmettre le code en privé et le coller sur le second via **Rejoindre avec un code**. Envoyer une fiche, tracer deux couleurs, annuler son propre trait et démarrer le focus partagé. Montrer le dialogue Jitsi.
+4. **2:20–4:20** — sur deux téléphones avec deux comptes en ligne distincts, créer un salon **Internet**. Les téléphones peuvent être sur deux réseaux différents. Sur le premier, ouvrir **Groupe → Copier le code**, transmettre le code en privé et le coller sur le second via **Rejoindre avec un code**. Envoyer une fiche, tracer deux couleurs, annuler son propre trait et démarrer le focus partagé. Montrer le dialogue Jitsi.
 5. **4:20–5:00** — revenir au profil, ouvrir les fiches mémoire puis conclure sur les données conservées hors connexion.
 
 Préparer les comptes et tester le réseau avant la séance. Sans second appareil, montrer le tableau local et préciser que la démonstration est individuelle.
 
-## Fonctionnement des salons
+## Salons Wi-Fi locaux
 
 - Les appareils doivent pouvoir communiquer en IPv4. Utiliser un réseau privé de confiance sans isolation des clients. Les annonces publiques passent par UDP 43917. Une invitation directe contourne uniquement l’absence d’annonces, pas un blocage des connexions TCP. Sans adresse locale, le salon est limité à l’appareil.
 - Le code contient l’adresse, le port et une clé aléatoire. Toute personne ayant ce code peut entrer dans la limite de capacité. Les salons publics diffusent ces informations sur le réseau. Les salons privés ne les annoncent pas. Les pseudonymes ne prouvent pas une identité universitaire.
@@ -79,6 +79,7 @@ Préparer les comptes et tester le réseau avant la séance. Sans second apparei
 | lib/main.dart, lib/design.dart | démarrage, authentification, préférences, navigation, thème et illustrations |
 | lib/store.dart | modèle Book, état ChangeNotifier, authentification locale, classement, persistance |
 | lib/library.dart, lib/reader.dart | catalogue, bibliothèque, découverte et lecture |
+| lib/cloud.dart, lib/cloud_room.dart | compte Firebase, copie Firestore et salons sur Internet |
 | lib/network.dart | découverte UDP, hôte TCP, invitations et diffusion |
 | lib/rooms.dart | conversation, tableau CustomPainter, participants et accès Jitsi |
 | lib/tools.dart | profil, suivi du temps, examens et fiches |
@@ -86,20 +87,39 @@ Préparer les comptes et tester le réseau avant la séance. Sans second apparei
 
 Les identifiants numériques correspondent à la position des livres dans le fichier. Ajouter les nouveaux livres à la fin. SharedPreferences conserve la session active, un sel et un vérificateur PBKDF2-HMAC-SHA256 par compte, puis un document JSON par profil. Celui-ci regroupe favoris, historique, positions, signets, collections, notes, avis, objectifs, séances, fiches et planning. Les distinctions sont calculées à partir des activités. Le temps de lecture mesure la visibilité du lecteur par intervalles de cinq secondes, pas l’attention réelle.
 
-Les données personnelles locales ne sont pas chiffrées par l’application. Ne pas utiliser ce prototype pour des informations sensibles. Il n’existe ni récupération du mot de passe, ni sauvegarde cloud, ni migration automatique entre appareils. Effacer les données de l’application peut entraîner leur perte.
+Les données personnelles locales ne sont pas chiffrées par l’application. Ne pas utiliser ce prototype pour des informations sensibles. Pour un compte local, il n’y a ni récupération par courriel ni sauvegarde distante. Effacer les données de l’application peut entraîner leur perte.
 
-## Firebase et perspectives
+## Firebase sur Android
 
-Cette édition fonctionne sans Firebase. Aucun projet connecté, aucune base distante et aucune clé à installer. Les fichiers `firestore.rules` et `database.rules.json` ferment tous les accès clients par défaut et ne sont pas déployés.
+Le projet **ump-library-1a356** (340777640835) utilise Firebase Authentication par e-mail et mot de passe, Firestore Standard en mode natif et Realtime Database. Les deux bases sont dans **europe-west1**. Les limites gratuites de [Spark](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) s’appliquent. Aucun SMS, stockage de fichiers, service facturé ni fonction serveur.
 
-Pour une future variante cloud, utiliser un **projet dédié** sur [Spark](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans), sans facturation. Activer uniquement le fournisseur e-mail/mot de passe et les bases disponibles gratuitement, puis enregistrer l’application Android, configurer FlutterFire et développer les adaptateurs avant toute mise en ligne. Tester les règles dans les émulateurs. Isoler les données privées par UID et vérifier côté serveur les invitations, la capacité, le rôle de l’hôte et l’appartenance à chaque salon. Les fichiers actuels ne suffisent pas à activer une synchronisation distante.
+### Utilisation
 
-Pistes suivantes : tests sur plusieurs marques Android, reconnexion après suspension, export et sauvegarde personnelle, accessibilité renforcée, puis éventuelle modération centralisée. Pas d’administration cloud, de réseau social public ou de publication de récits dans cette édition.
+1. **En ligne** — créer un compte ou se connecter. Pour réinitialiser le mot de passe, saisir son adresse sur l’écran de connexion et choisir **Mot de passe oublié ?**. Le mode local reste indépendant.
+2. **Profil → Sauvegarde Firebase** — le premier profil en ligne est envoyé à la création et à la fin du paramétrage. Ensuite, choisir **Sauvegarder** pour remplacer la copie distante par les lectures, les notes et les révisions actuelles. Sur un nouvel appareil, le premier accès récupère cette copie. Sur un appareil déjà utilisé, **Restaurer** remplace le profil local. Il n’y a pas de fusion des modifications concurrentes.
+3. **Salons → Créer un salon → Internet** — les salons distants sont privés. Dans **Groupe**, copier le code commençant par UMP- et le communiquer uniquement aux invités. Un autre compte en ligne utilise **Rejoindre avec un code**. Conserver le salon ouvert chez l’hôte. Tester la discussion, le tableau et le compte à rebours. La découverte publique reste locale au Wi-Fi.
+
+### Installation depuis Git
+
+L’APK local est configuré. Pour une nouvelle compilation depuis un clone, télécharger le fichier Android de [l’application enregistrée](https://console.firebase.google.com/project/ump-library-1a356/settings/general) pour `com.example.ump_library` et le placer dans `android/app/google-services.json` avant la compilation. Ce fichier est ignoré par Git. En son absence, l’application reste utilisable localement. Gradle vérifie le projet, son numéro et l’URL de base. Flutter vérifie également l’identifiant de l’application. Aucune clé de compte de service requise.
+
+Pour mettre à jour les règles depuis une session CLI autorisée, sélectionner explicitement le compte dédié avec `--account`. Ne pas modifier le compte global.
+
+```sh
+firebase deploy --only firestore:rules,database --project ump-library-1a356 --account "<adresse du compte UMP Library>"
+```
+
+### Données et autorisations
+
+- Firestore `users/{uid}` contient une version, une date serveur et le profil au format JSON. Lecture directe et écriture limitées au titulaire. Pas de liste de comptes. Limite applicative de 700 000 octets. Les mots de passe Firebase ne sont pas sauvegardés dans ce document.
+- Realtime Database `rooms/{code}` contient le propriétaire, les demandes d’entrée, les membres, les exclusions, l’état du groupe, les commandes des invités et les événements acceptés. Seul l’hôte valide les commandes et publie les événements. Les invités ne peuvent pas se déclarer membres. Le code est une invitation transmissible. Les membres voient les pseudonymes et identifiants de session. Les échanges Firebase ne bénéficient pas du chiffrement applicatif des salons Wi-Fi.
+- La diffusion est limitée aux 500 derniers événements. Une arrivée tardive peut donc ne pas reconstituer tout un ancien tableau. La fermeture et la déconnexion de l’hôte déclenchent le nettoyage du salon. Une coupure réseau peut interrompre la session. Jitsi reste externe.
+- Ces règles sont un prototype. Avant une diffusion large, revoir les règles, les quotas, les risques de spam, la confidentialité, les sauvegardes et la suppression des comptes. Le client hôte doit rester actif et les comptes ne prouvent pas une affiliation universitaire.
 
 ## Tests et attribution
 
 Pour reproduire les captures sur Windows, définir `FLUTTER_ROOT` sur le dossier du SDK Flutter puis lancer `flutter test --dart-define=SHOTS=true test/widget_test.dart --plain-name Accueil`. Le rendu utilise les polices locales Arial et Georgia ainsi que les icônes Material du SDK. Les images seront régénérées dans `docs/`.
 
-Les tests couvrent les comptes, la reprise locale, la navigation, le lecteur, les favoris, les commandes de focus, les messages et le dessin. Des clients TCP distincts communiquent en boucle locale pour vérifier les invitations, les limites, la synchronisation et la modération. Cela ne valide ni une liaison Wi-Fi entre téléphones physiques ni un appel réel.
+Les tests couvrent les comptes, la reprise locale, la navigation, le lecteur, les favoris, les commandes de focus, les messages et le dessin. Des clients TCP distincts communiquent en boucle locale pour vérifier les invitations, les limites, la synchronisation et la modération. Des essais REST sur le projet dédié ont aussi vérifié l’inscription et la connexion de deux comptes temporaires, le refus des accès croisés, la réception d’un événement en direct et le retrait des droits d’un invité. Les comptes et leurs données de test ont été supprimés. Ces essais ne remplacent pas un test de l’APK sur deux téléphones ou un appel réel.
 
 Textes et illustrations créés pour UMP Library avec assistance générative. « Plume UMP » et « Atelier UMP » sont des signatures éditoriales internes. Les couvertures sont dessinées par Flutter. Aucun extrait de livre commercial ni visuel récupéré sur Internet. Flutter, Material Icons, shared_preferences, cryptography et url_launcher conservent leurs licences respectives disponibles dans leurs distributions. Aucune licence de redistribution des contenus originaux n’est accordée ici.

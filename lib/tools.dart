@@ -186,6 +186,7 @@ class Profile extends StatelessWidget {
         value: p['light'] == true,
         onChanged: (v) => db.save({'light': v}),
       ),
+      if (db.onlineAccount) const CloudBackup(),
       section('Mon activité'),
       Wrap(
         spacing: 8,
@@ -234,6 +235,81 @@ class Profile extends StatelessWidget {
       OutlinedButton(onPressed: db.logout, child: const Text('Se déconnecter')),
     ]);
   }
+}
+
+class CloudBackup extends StatefulWidget {
+  const CloudBackup({super.key});
+  @override
+  State<CloudBackup> createState() => _CloudBackup();
+}
+
+class _CloudBackup extends State<CloudBackup> {
+  bool busy = false;
+  Future<void> sync(bool download) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(
+          download ? 'Restaurer la sauvegarde ?' : 'Sauvegarder en ligne ?',
+        ),
+        content: Text(
+          download
+              ? 'Remplace les données de ce profil sur cet appareil par la dernière copie en ligne.'
+              : 'Votre profil, vos notes, lectures et révisions remplaceront la copie en ligne de ce compte.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(d),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(d, true),
+            child: const Text('Continuer'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirm != true) return;
+    setState(() => busy = true);
+    try {
+      await db.syncProfile(download: download);
+      if (mounted) {
+        notice(context, download ? 'Profil restauré' : 'Sauvegarde confirmée');
+      }
+    } catch (e) {
+      if (mounted) notice(context, LibraryCloud.message(e));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext c) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      section('Sauvegarde Firebase'),
+      const Text(
+        'Vos changements restent sur cet appareil jusqu’à la prochaine sauvegarde manuelle.',
+      ),
+      if (busy)
+        const LinearProgressIndicator()
+      else
+        Wrap(
+          children: [
+            TextButton.icon(
+              onPressed: () => sync(false),
+              icon: const Icon(Icons.cloud_upload_outlined),
+              label: const Text('Sauvegarder'),
+            ),
+            TextButton.icon(
+              onPressed: () => sync(true),
+              icon: const Icon(Icons.cloud_download_outlined),
+              label: const Text('Restaurer'),
+            ),
+          ],
+        ),
+    ],
+  );
 }
 
 class Cards extends StatelessWidget {
