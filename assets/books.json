@@ -1,0 +1,528 @@
+[
+  {
+    "id": 0,
+    "title": "Le royaume des oubliés",
+    "genre": "Fantasy",
+    "study": false,
+    "mood": "M’évader",
+    "tags": [
+      "Élue",
+      "Intrigue royale"
+    ],
+    "summary": "Chaque matin, la cour efface un nom. Ce soir, l’encre a choisi celui de la relieuse.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le registre",
+        "À l’aube, Nour trouva sa mère en train de vendre sa chambre. « Ma fille ? Je n’ai jamais eu de fille. » Le lit avait disparu, mais dans le mur restait la marque de ses talons, là où elle lisait les jambes en l’air. Elle descendit à la reliure royale, son tablier sous le bras. Sur la dernière page du registre des habitants, une tache encore humide avait la forme de son nom."
+      ],
+      [
+        "Le prix du silence",
+        "Le roi la reconnut. C’était son métier de se souvenir des gens qu’il effaçait. « Un nom par jour, dit-il, et la mer reste derrière les digues. Tu as été choisie. » Nour examina le dos du livre. Sous le cuir, elle sentit une couture à rebours. Son père lui avait appris ce point pour cacher une lettre. Elle tira. Des milliers de plans se déplièrent sur le tapis : des dessins de vannes, signés par des ingénieurs oubliés."
+      ],
+      [
+        "La marée",
+        "Au premier grondement, le roi tendit la plume. Nour la planta dans le petit trou du mécanisme dessiné sur la couverture. Une vanne rouillée s’ouvrit sous le palais. La mer se déversa dans les anciens canaux, soulevant des barques échouées depuis cent ans. Sur les quais, les gens se reconnaissaient en criant. Sa mère arriva la dernière, essoufflée, avec un marteau. « Le lit est vendu, avoua-t-elle. Si on en fabriquait deux ? Ton père rentre aussi. »"
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Le dernier train de novembre",
+    "genre": "Mystère",
+    "study": false,
+    "mood": "Résoudre une énigme",
+    "tags": [
+      "Identité secrète"
+    ],
+    "summary": "Une gare fermée depuis vingt ans imprime un billet chaque nuit.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le guichet",
+        "À vingt-trois heures, le distributeur toussa. Lina ramassa un billet pour le 31 novembre. Au dos, un chiffre : 8. La veille, c’était un 7. Son grand-père lui avait confié les clefs de la gare pour qu’elle vide le bureau avant la démolition. Elle n’avait trouvé que des élastiques et un vieux calendrier dont le mois de décembre était cousu à celui de novembre."
+      ],
+      [
+        "La voie huit",
+        "Il n’y avait que trois voies. Huit, en revanche, c’était le numéro du casier où son grand-père gardait son uniforme. Derrière la porte, un câble neuf descendait dans la cave. Lina le suivit jusqu’à une table couverte de rails miniatures. Une dame en casquette soudait une roue. Sur son badge de chef de gare, Lina lut le nom de son grand-père."
+      ],
+      [
+        "Une journée de plus",
+        "« Il me prêtait son badge pour les nuits où je le remplaçais. Personne ne voulait d’une femme aux commandes. » Les billets comptaient les wagons restaurés. Le train devait partir le jour impossible, celui où la mairie accepterait de garder la gare. Lina filma le départ du huitième wagon. On démolit bien le bureau. Mais au musée municipal, le premier dimanche de chaque mois, une cheffe de gare signe enfin les billets de son vrai nom."
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Les lettres du figuier",
+    "genre": "Romance",
+    "study": false,
+    "mood": "Tomber amoureux",
+    "tags": [
+      "Seconde chance",
+      "Amis puis amants"
+    ],
+    "summary": "Deux anciens amis partagent la garde d’un arbre qui ne leur appartient pas.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le contrat",
+        "À leur séparation, Inès et Sami divisèrent tout, sauf le figuier du trottoir. Ils avaient été amis douze ans, amoureux six mois et voisins pour encore deux étés. Inès arrosait le dimanche, Sami le jeudi. Pour éviter de se croiser, ils laissaient des consignes dans un bocal. Trois litres. Attention aux fourmis. Je pars dix jours."
+      ],
+      [
+        "La récolte",
+        "En septembre, Sami écrivit : « La première est mûre. » Inès descendit avec un couteau et trouva deux moitiés déjà coupées. Il avait laissé la plus grosse. Elle glissa dans le bocal la lettre qu’elle n’avait jamais osé envoyer : « Ce qui me manque le plus, c’est de faire les mots croisés avec toi sans avoir à parler. »"
+      ],
+      [
+        "Sept lettres",
+        "Le dimanche suivant, un journal dépassait du bocal. Sept lettres, horizontal : reprendre depuis le début. Sami attendait sur le banc, un crayon derrière chaque oreille. « Refaire ? » proposa-t-elle. Il compta sur ses doigts. Ils finirent la grille en silence. Quand Inès posa sa main sur la sienne, il retourna le journal. Au dos, il avait écrit : « Demain ? »"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "La lune en panne",
+    "genre": "Science-fiction",
+    "study": false,
+    "mood": "Partir à l’aventure",
+    "tags": [
+      "Famille choisie"
+    ],
+    "summary": "Dans un phare orbital, trois apprentis ont neuf minutes pour rallumer la nuit.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Éclipse",
+        "La lune artificielle s’éteignit au milieu du dîner. Sans son rayon, les navettes de pêche dériveraient au large de Saturne. Yara avait neuf minutes de batterie et deux colocataires qui ne se parlaient plus depuis l’incident du grille-pain."
+      ],
+      [
+        "Miroirs",
+        "Elle décrocha le miroir de la salle de bains. Tao comprit et dévissa les plateaux du four solaire. Nour récupéra le moteur du fameux grille-pain. Sur la coursive, les trois apprentis orientèrent les reflets du soleil en direction du chenal. À chaque rotation, un bref éclat traversait les anneaux."
+      ],
+      [
+        "Retour",
+        "Huit minutes et trente secondes. Une première coque cogna doucement le quai. Puis douze. Quand le capitaine demanda qui avait réparé la lune, ils répondirent ensemble : « Personne. » Ils passèrent la nuit à tenir les miroirs. Au matin, trois assiettes de pain grillé les attendaient, avec un mot : « À notre famille du large. »"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Le cours des ombres",
+    "genre": "Dark fantasy",
+    "study": false,
+    "mood": "M’évader",
+    "tags": [
+      "Académie magique",
+      "Magie interdite"
+    ],
+    "summary": "Une apprentie découvre qui corrige ses devoirs pendant la nuit.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Encre noire",
+        "À l’académie, on apprenait à détacher son ombre pour lui confier les corvées. Celle de Salma résolvait même ses exercices de géométrie. Une nuit, au lieu de la réponse, elle traça un petit carré et deux mots : ma fenêtre."
+      ],
+      [
+        "La cour",
+        "Salma suivit le trait jusque dans la cour. Sous chaque dalle dormait une silhouette pliée en quatre. Le règlement interdisait de leur rendre la lumière. Elle posa sa lampe au sol et ouvrit son cahier à la page blanche."
+      ],
+      [
+        "Plein jour",
+        "Les ombres remontèrent une à une et s’installèrent sur les bancs. Le directeur cria au désordre. Mais déjà la première levait la main. C’était celle de Salma. Au tableau, elle démontra pourquoi une fenêtre pouvait aussi être une porte. Salma prit des notes, pour elles deux."
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Deux cafés sans sucre",
+    "genre": "Romantasy",
+    "study": false,
+    "mood": "Trouver du réconfort",
+    "tags": [
+      "Rivaux puis amants",
+      "Amour interdit",
+      "Relation fictive"
+    ],
+    "summary": "Un concours de potions oblige deux rivaux à jouer les fiancés.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "La règle",
+        "Le prix du meilleur café enchanté aurait sauvé leurs deux boutiques. Le concours était réservé aux couples. Adam et Lou inventèrent des fiançailles malgré la vieille interdiction de leurs familles de mélanger le feu et la glace."
+      ],
+      [
+        "Le mélange",
+        "Il fit bouillir le café. Elle gela la vapeur. Les cristaux retombèrent dans les tasses et montrèrent à chaque juge un souvenir heureux. Lou vit Adam, à dix ans, glisser des glaçons sous sa porte pendant la canicule."
+      ],
+      [
+        "La vérité",
+        "« Nous avons menti », dit-elle avant le verdict. Ils repartirent sans prix. Le lendemain une file attendait devant leurs boutiques réunies. Sur l’ardoise Adam avait écrit : Deux cafés sans sucre. En dessous, Lou ajouta : Premier vrai rendez-vous, ce soir."
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "La treizième marche",
+    "genre": "Horreur",
+    "study": false,
+    "mood": "Résoudre une énigme",
+    "tags": [
+      "Maison hantée"
+    ],
+    "summary": "L’escalier de la pension gagne une marche chaque fois qu’un locataire ment.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Onze",
+        "Quand le propriétaire jura que la chambre était sèche, une marche poussa sous mon pied. À travers le plâtre, quelqu’un toussa."
+      ],
+      [
+        "Douze",
+        "Je prétendis ne rien entendre. Une deuxième marche apparut. Je frappai dessus. Trois coups me répondirent, puis une voix : « Dites encore un mensonge. »"
+      ],
+      [
+        "Treize",
+        "« Je n’ai pas peur. » La dernière marche souleva une trappe. Une petite fille poussiéreuse en sortit et courut vers la rue. Dans le miroir du palier je vis son reflet rester derrière, un doigt sur les lèvres. Cette fois je dis la vérité à la police. L’escalier se referma."
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Le jardin de poche",
+    "genre": "Poésie",
+    "study": false,
+    "mood": "Lire avant de dormir",
+    "tags": [
+      "Nature"
+    ],
+    "summary": "Trois petits poèmes à emporter quand la ville fait trop de bruit.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Matin",
+        "Dans la poche de mon manteau\nun noyau de mandarine\nattend que je me décide\nà devenir jardin."
+      ],
+      [
+        "Midi",
+        "Sur le seuil blanc\nle chat déplace son sommeil\nde la largeur exacte\nd’un rayon de soleil."
+      ],
+      [
+        "Soir",
+        "Je vide mes poches sur la table.\nUne graine, un ticket, la clé.\nDehors la ville ferme ses fenêtres.\nDans un verre d’eau la forêt commence."
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "title": "La carte brodée",
+    "genre": "Fiction historique",
+    "study": false,
+    "mood": "M’émouvoir",
+    "tags": [
+      "Transmission",
+      "Amour progressif"
+    ],
+    "summary": "Une couturière conserve les chemins de son enfance point par point.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Le départ",
+        "En 1912, Mina quitta la vallée avec une aiguille, un écheveau et le souvenir précis de chaque tournant. Sur la doublure de sa veste elle broda le chemin jusqu’au puits."
+      ],
+      [
+        "Le facteur",
+        "Chaque année, le facteur lui décrivait un changement. Un pont. Une école. Un amandier foudroyé. Elle ajoutait un point et lui servait du thé. Il fallut neuf hivers pour qu’il laisse son manteau près du sien."
+      ],
+      [
+        "Le retour",
+        "Leur fille suivit la carte cinquante ans plus tard. Au puits, elle découvrit un point bleu absent du paysage. Elle décousit le fil. Dessous, deux initiales enlacées. C’était là que son père avait demandé son chemin pour la première fois."
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Onze secondes",
+    "genre": "Thriller",
+    "study": false,
+    "mood": "Partir à l’aventure",
+    "tags": [
+      "Course contre la montre"
+    ],
+    "summary": "Une preneuse de son reconnaît le bruit d’un pont sur le point de céder.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "La bande",
+        "Au casque, les haubans chantaient un demi-ton plus bas que la veille. Hana stoppa son enregistrement. Le bus scolaire venait de quitter le virage."
+      ],
+      [
+        "Le signal",
+        "Onze secondes avant le pont. Elle braqua le projecteur du tournage sur le panneau rouge que les ouvriers avaient couché dans l’herbe. Le chauffeur freina. Un câble fouetta le bitume à quelques mètres du capot."
+      ],
+      [
+        "Après",
+        "Le soir, le réalisateur voulut garder le fracas pour son film. Hana choisit les onze secondes précédentes. Au milieu du vent on entendait, très distinctement, un enfant réciter sa table de sept."
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Premiers pas en C",
+    "genre": "Programmation",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Distinguer calcul et affichage.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Diviser",
+        "En C, le type des opérandes détermine la division. Avec deux entiers positifs le quotient est tronqué. Ainsi 7 / 2 donne 3. Stocker ensuite ce résultat dans un double ne rend pas la fraction perdue."
+      ],
+      [
+        "Expérience",
+        "Compare ces instructions après inclusion de stdio.h :\n\nprintf(\"%d\", 7 / 2);\nprintf(\"%.1f\", 7.0 / 2);\n\nLe second calcul affiche 3.5. Que donne (double)(5 / 2) ? La conversion arrive après la division : 2.0."
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Au fil des listes",
+    "genre": "Structures de données",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Insérer un maillon sans perdre la chaîne.",
+    "level": "Intermédiaire",
+    "chapters": [
+      [
+        "Les liens",
+        "Un nœud contient une valeur et la référence du suivant. La tête indique le départ. Pour atteindre la troisième valeur, suis deux liens en vérifiant leur existence."
+      ],
+      [
+        "Insertion",
+        "Pour glisser X entre A et B, pose X.suivant = A.suivant puis A.suivant = X. Inverser ces lignes ferait pointer X sur lui-même. Comment retirer X ? Pose A.suivant = X.suivant puis libère X si nécessaire et sans autre référence."
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Flutter en pratique",
+    "genre": "Développement mobile",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Pourquoi un compteur change à l’écran.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "État",
+        "Un widget décrit une interface pour un état donné. Le nombre de pages lues appartient à l’état. Le texte qui l’affiche est une représentation. Séparer les deux permet de changer le design sans perdre le nombre."
+      ],
+      [
+        "Reconstruire",
+        "Dans un State, setState(() { pages++; }); signale une reconstruction. Place Text(pages.toString()) dans build. Pourquoi éviter de déclarer pages dans build ? Chaque reconstruction recréerait la variable."
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Dessiner avec UML",
+    "genre": "UML",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Modéliser un club et ses membres.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Multiplicités",
+        "La valeur près d’une classe indique combien de ses instances peuvent être associées à une instance de l’autre classe. Un club possède au moins un membre : écris 1..* côté membre. Un membre peut rejoindre zéro à plusieurs clubs : 0..* côté club."
+      ],
+      [
+        "Exercice",
+        "Où placer la date si une personne rejoint trois clubs à trois dates différentes ? Crée une classe d’association Inscription. La date dépend du couple. Une seule propriété sur le membre écraserait les deux premières dates."
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Sous condition",
+    "genre": "Probabilités et statistiques",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Changer de population de référence.",
+    "level": "Intermédiaire",
+    "chapters": [
+      [
+        "Un groupe de cent",
+        "Sur 100 étudiants, 40 lisent le soir, 25 lisent de la poésie et 10 font les deux. Sachant qu’une personne lit le soir, la probabilité qu’elle lise de la poésie vaut 10/40, soit 25 %."
+      ],
+      [
+        "Dans l’autre sens",
+        "Quelle est la probabilité de lire le soir parmi les amateurs de poésie ? Cette fois 10/25 donne 40 %. Vérifie l’indépendance : 0,40 × 0,25 = 0,10, exactement la fréquence conjointe. Les événements sont indépendants dans cet échantillon."
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Chercher plus vite",
+    "genre": "Informatique",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "La recherche dichotomique en sept nombres.",
+    "level": "Intermédiaire",
+    "chapters": [
+      [
+        "Couper en deux",
+        "Dans [2, 5, 7, 9, 13, 17, 22], cherche 17. Compare avec 9. Comme le tableau est trié, les quatre premières valeurs sont éliminées. La médiane du groupe restant est 17."
+      ],
+      [
+        "Invariant",
+        "Si la cible existe, elle reste dans l’intervalle conservé. Élimine aussi la case centrale après une comparaison sans égalité. Cherche 12 : compare 9, 17 puis 13. L’intervalle est vide. Le nombre maximal de comparaisons croît comme le logarithme de la taille."
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "title": "La pente et la courbe",
+    "genre": "Mathématiques",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Passer de la variation moyenne à la dérivée.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Deux points",
+        "Pour f(x) = x², la variation moyenne entre 3 et 3+h vaut ((3+h)²−9)/h pour h non nul. Développe et simplifie : 6+h. Avec h = 0,1 on obtient 6,1."
+      ],
+      [
+        "Limite",
+        "Quand h tend vers zéro la pente tend vers 6. La tangente en (3,9) a pour équation y = 9 + 6(x−3). Estime f(3,02) : 9,12. La valeur exacte vaut 9,1204. L’écart correspond à h²."
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Le meilleur trajet",
+    "genre": "Recherche opérationnelle",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Découvrir la relaxation des distances.",
+    "level": "Intermédiaire",
+    "chapters": [
+      [
+        "Coûts",
+        "Un réseau possède trois arcs orientés : A vers B coûte 7, A vers C coûte 2 et C vers B coûte 3. Après examen des voisins de A les distances provisoires valent 0 pour A, 7 pour B et 2 pour C."
+      ],
+      [
+        "Relaxation",
+        "Traiter C propose 2 + 3 = 5 pour B. On garde le minimum entre 7 et 5 et on note C comme prédécesseur. Si C vers B coûte désormais 6 ? Le direct à 7 gagne. Dijkstra garantit ses choix définitifs pour des poids non négatifs."
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "title": "L’énergie en mouvement",
+    "genre": "Physique",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Comprendre pourquoi doubler la vitesse change tout.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Énergie cinétique",
+        "Une masse m animée d’une vitesse v possède en mécanique classique une énergie cinétique E = mv²/2. Pour 2 kg à 3 m/s, calcule 2 × 9 / 2 = 9 joules."
+      ],
+      [
+        "Comparaison",
+        "À 6 m/s la même masse possède 36 joules. Pour conserver 9 joules à cette vitesse, quelle masse choisir ? Isole m = 2E/v². On trouve 18/36 = 0,5 kg."
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Choisir sous contrainte",
+    "genre": "Économie",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Mesurer le coût d’une heure disponible.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Coût d’opportunité",
+        "Tu peux consacrer une heure à lire, traduire pour 60 DH ou donner un cours pour 80 DH. Si les travaux sont également agréables, lire implique de renoncer à 80 DH, la meilleure alternative."
+      ],
+      [
+        "Exercice",
+        "Pourquoi ne pas additionner 60 et 80 ? Les deux activités sont incompatibles dans la même heure. Si le cours exige 30 DH de transport et la traduction aucun frais, le meilleur revenu net devient 60 DH."
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Le passé en anglais",
+    "genre": "Langues",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Une date révolue ou un bilan présent ?",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Repères",
+        "I finished the book yesterday. Le repère yesterday ferme la période : utilise le prétérit. I have finished the book. Ici le résultat compte maintenant : tu peux en discuter."
+      ],
+      [
+        "À toi",
+        "Complète : She … (visit) Rabat in 2022. Puis : She … (visit) Rabat three times so far. Réponses : visited et has visited. Dans le second cas, so far indique un bilan qui peut encore évoluer."
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Réviser sans relire",
+    "genre": "Préparation aux examens",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Transformer une page de notes en test de mémoire.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Rappel actif",
+        "Ferme le cours. Sur une page blanche écris une définition, un exemple et une limite de la notion. Rouvre le cours et corrige dans une autre couleur. Les blancs indiquent le prochain travail."
+      ],
+      [
+        "Espacement",
+        "Prépare trois questions sur les erreurs. Réponds demain sans support puis trois jours plus tard. Réduis l’intervalle en cas de difficulté. Remplace « revoir UML » par « que signifie 0..* et de quel côté le placer ? »."
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Un pas de cinq minutes",
+    "genre": "Développement personnel",
+    "study": true,
+    "mood": "Apprendre",
+    "tags": [],
+    "summary": "Réduire le coût du démarrage.",
+    "level": "Accessible",
+    "chapters": [
+      [
+        "Déclencheur",
+        "Après le petit déjeuner, j’ouvre mon cahier et je résous une équation. Le moment et l’action sont observables. Une intention vague comme travailler davantage ne fournit aucun signal de départ."
+      ],
+      [
+        "Ajuster",
+        "Pendant trois jours note seulement si tu as commencé. Si le départ échoue, prépare le cahier la veille ou réduis l’action à recopier l’énoncé. Identifie ensuite l’obstacle le plus fréquent et change une seule variable."
+      ]
+    ]
+  }
+]
