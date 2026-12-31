@@ -32,7 +32,7 @@ class Book {
 
 String today() => DateTime.now().toIso8601String().substring(0, 10);
 String randomKey() =>
-    base64Url.encode(List.generate(24, (_) => Random.secure().nextInt(256)));
+    base64Url.encode(List.generate(32, (_) => Random.secure().nextInt(256)));
 Future<String> derive(List<String> v) async => base64.encode(
   await (await Pbkdf2(
         macAlgorithm: Hmac.sha256(),
@@ -68,18 +68,22 @@ class Library extends ChangeNotifier {
     email = email.toLowerCase().trim();
     if (!RegExp(r'^[^ @]+@[^ @]+\.[^ @]+$').hasMatch(email) ||
         password.length < 8 ||
-        name?.trim() == '')
+        name?.trim() == '') {
       return 'Nom requis, e-mail valide et au moins 8 caractères pour le mot de passe.';
+    }
     final key = 'login:$email';
     final record = disk.getStringList(key);
-    if (name != null && record != null)
+    if (name != null && record != null) {
       return 'Ce compte existe déjà sur cet appareil.';
-    if (name == null && record == null)
+    }
+    if (name == null && record == null) {
       return 'Compte introuvable sur cet appareil.';
+    }
     final salt = record?.first ?? randomKey();
     final hash = await compute(derive, [password, salt]);
-    if (record != null && record.last != hash)
+    if (record != null && record.last != hash) {
       return 'Identifiants incorrects.';
+    }
     if (record == null) {
       await disk.setString(
         'data:$email',

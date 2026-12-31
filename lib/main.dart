@@ -53,7 +53,7 @@ class _App extends State<LibraryApp> {
       home: FutureBuilder(
         future: load,
         builder: (c, s) {
-          if (s.hasError)
+          if (s.hasError) {
             return Scaffold(
               body: Center(
                 child: FilledButton(
@@ -62,10 +62,12 @@ class _App extends State<LibraryApp> {
                 ),
               ),
             );
-          if (s.connectionState != ConnectionState.done)
+          }
+          if (s.connectionState != ConnectionState.done) {
             return const Scaffold(
               body: Center(child: Icon(Icons.auto_stories, size: 72)),
             );
+          }
           if (db.user == null) return const Login();
           if (db.p['new'] == true) return const Preferences();
           return const Shell();
@@ -298,15 +300,18 @@ class _Shell extends State<Shell> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: IndexedStack(
-        index: tab,
-        children: [
-          Home(() => setState(() => tab = 2)),
-          const Explorer(),
-          const Rooms(),
-          const Shelf(),
-          const Profile(),
-        ],
+      child: ListenableBuilder(
+        listenable: db,
+        builder: (_, child) => IndexedStack(
+          index: tab,
+          children: [
+            Home(() => setState(() => tab = 2)),
+            Explorer(),
+            const Rooms(),
+            Shelf(),
+            Profile(),
+          ],
+        ),
       ),
     ),
     bottomNavigationBar: NavigationBar(

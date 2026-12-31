@@ -120,8 +120,9 @@ class _Explorer extends State<Explorer> {
         )
         .toList();
     if (order == 'A – Z') results.sort((a, b) => a.title.compareTo(b.title));
-    if (order == 'Durée')
+    if (order == 'Durée') {
       results.sort((a, b) => a.minutes.compareTo(b.minutes));
+    }
     return flow([
       heading('Explorer', 30),
       gap(14),

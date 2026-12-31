@@ -213,8 +213,9 @@ class _Reader extends State<Reader> {
                         FilledButton(
                           onPressed: () {
                             if (last) {
-                              if (!db.has('done', b.id))
+                              if (!db.has('done', b.id)) {
                                 db.toggle('done', b.id);
+                              }
                               Navigator.pop(c);
                               notice(c, 'Lecture terminée !');
                             } else {
