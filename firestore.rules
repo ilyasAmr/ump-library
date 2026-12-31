@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // No cloud client in the LAN edition. Keep all cloud data closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
